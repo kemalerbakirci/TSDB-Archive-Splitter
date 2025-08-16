@@ -25,7 +25,7 @@ A robust, production-ready tool for automatically archiving old time-series data
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/tsdb-archive-splitter.git
+git clone https://github.com/kemalerbakirci/tsdb-archive-splitter.git
 cd tsdb-archive-splitter
 
 # Create virtual environment
