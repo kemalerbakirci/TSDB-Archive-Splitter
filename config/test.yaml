@@ -1,0 +1,24 @@
+archive_target: file
+batch_size: 10000
+cutoff_days: 30
+file:
+  compression: gzip
+  format: csv
+  include_metadata: true
+  include_timestamp: true
+  output_dir: ./data/archived
+influxdb:
+  database: ''
+  host: localhost
+  password: ''
+  port: 8086
+  query_language: influxql
+  username: ''
+  version: v1
+timescaledb:
+  database: ''
+  host: localhost
+  password: ''
+  port: 5432
+  table_name: archived_data
+  username: ''

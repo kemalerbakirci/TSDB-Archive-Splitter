@@ -1,0 +1,24 @@
+archive_target: timescale
+batch_size: 5000
+cutoff_days: 60
+file:
+  compression: none
+  format: parquet
+  include_metadata: true
+  include_timestamp: true
+  output_dir: ./data/archived
+influxdb:
+  database: 'sensor_data'
+  host: localhost
+  password: 'influx_pass'
+  port: 8086
+  query_language: influxql
+  username: 'influx_user'
+  version: v2
+timescaledb:
+  database: 'timescale_archive'
+  host: postgres_host
+  password: 'ts_password'
+  port: 5432
+  table_name: sensor_archive
+  username: 'ts_user'

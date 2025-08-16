@@ -1,0 +1,26 @@
+# Python dependencies for TSDB-Archive-Splitter
+
+# Core dependencies
+pandas>=1.5.0
+numpy>=1.21.0
+pyyaml>=6.0
+click>=8.0.0
+
+# Database connectors
+influxdb>=5.3.1
+influxdb-client>=1.37.0
+psycopg2-binary>=2.9.0
+sqlalchemy>=2.0.0
+
+# File formats
+pyarrow>=10.0.0  # For Parquet support
+
+# Testing
+pytest>=7.0.0
+pytest-mock>=3.10.0
+pytest-cov>=4.0.0
+
+# Development
+black>=22.0.0
+flake8>=5.0.0
+mypy>=1.0.0

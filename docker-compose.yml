@@ -1,0 +1,170 @@
+version: '3.8'
+
+services:
+  # InfluxDB v1 service for source data
+  influxdb:
+    image: influxdb:1.8
+    container_name: tsdb-archive-influxdb
+    ports:
+      - "8086:8086"
+    environment:
+      - INFLUXDB_DB=mydb
+      - INFLUXDB_ADMIN_USER=admin
+      - INFLUXDB_ADMIN_PASSWORD=admin123
+      - INFLUXDB_USER=user
+      - INFLUXDB_USER_PASSWORD=user123
+    volumes:
+      - influxdb_data:/var/lib/influxdb
+      - ./data/influxdb-config:/etc/influxdb
+    networks:
+      - tsdb-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8086/ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # InfluxDB v2 service (alternative)
+  influxdb2:
+    image: influxdb:2.7
+    container_name: tsdb-archive-influxdb2
+    ports:
+      - "8087:8086"
+    environment:
+      - INFLUXDB_DB=mydb
+      - INFLUXDB_ADMIN_USER=admin
+      - INFLUXDB_ADMIN_PASSWORD=admin123
+      - INFLUXDB_ADMIN_TOKEN=my-super-secret-auth-token
+      - INFLUXDB_ORG=myorg
+      - INFLUXDB_BUCKET=mybucket
+    volumes:
+      - influxdb2_data:/var/lib/influxdb2
+      - influxdb2_config:/etc/influxdb2
+    networks:
+      - tsdb-network
+    restart: unless-stopped
+    profiles:
+      - influxv2
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # TimescaleDB service for archived data
+  timescaledb:
+    image: timescale/timescaledb:latest-pg15
+    container_name: tsdb-archive-timescaledb
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=timescaledb
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres123
+      - TIMESCALEDB_TELEMETRY=off
+    volumes:
+      - timescaledb_data:/var/lib/postgresql/data
+      - ./data/timescaledb-init:/docker-entrypoint-initdb.d
+    networks:
+      - tsdb-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d timescaledb"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # Redis for caching and session management (optional)
+  redis:
+    image: redis:7-alpine
+    container_name: tsdb-archive-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - tsdb-network
+    restart: unless-stopped
+    profiles:
+      - cache
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # Grafana for monitoring (optional)
+  grafana:
+    image: grafana/grafana:latest
+    container_name: tsdb-archive-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=grafana123
+      - GF_INSTALL_PLUGINS=grafana-clock-panel,grafana-simple-json-datasource
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./data/grafana-config:/etc/grafana
+    networks:
+      - tsdb-network
+    restart: unless-stopped
+    profiles:
+      - monitoring
+    depends_on:
+      - influxdb
+      - timescaledb
+
+  # Application service
+  tsdb-archive-splitter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tsdb-archive-app
+    environment:
+      - INFLUXDB_HOST=influxdb
+      - INFLUXDB_PORT=8086
+      - INFLUXDB_DATABASE=mydb
+      - INFLUXDB_USERNAME=admin
+      - INFLUXDB_PASSWORD=admin123
+      - TIMESCALEDB_HOST=timescaledb
+      - TIMESCALEDB_PORT=5432
+      - TIMESCALEDB_DATABASE=timescaledb
+      - TIMESCALEDB_USER=postgres
+      - TIMESCALEDB_PASSWORD=postgres123
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data/archived:/app/data/archived
+      - ./data/logs:/app/data/logs
+      - ./config:/app/config
+    networks:
+      - tsdb-network
+    depends_on:
+      influxdb:
+        condition: service_healthy
+      timescaledb:
+        condition: service_healthy
+    profiles:
+      - app
+    restart: "no"
+
+volumes:
+  influxdb_data:
+    driver: local
+  influxdb2_data:
+    driver: local
+  influxdb2_config:
+    driver: local
+  timescaledb_data:
+    driver: local
+  redis_data:
+    driver: local
+  grafana_data:
+    driver: local
+
+networks:
+  tsdb-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

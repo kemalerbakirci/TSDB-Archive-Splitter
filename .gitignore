@@ -1,0 +1,354 @@
+# 🚫 TSDB-Archive-Splitter .gitignore
+
+# ===== Python =====
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+.coverage_reports/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# PEP 582
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.conda/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# ===== Project Specific =====
+
+# Configuration files with sensitive data
+config/production.yaml
+config/staging.yaml
+config/secrets.yaml
+config/*.secret
+*.env.local
+*.env.production
+*.env.staging
+
+# Database credentials and connection files
+database.conf
+db_credentials.json
+connection_strings.txt
+
+# Archive data directories
+data/archived/
+data/backups/
+data/temp/
+data/staging/
+archived_data/
+backup_data/
+
+# Log files
+logs/
+*.log
+*.log.*
+archive.log
+error.log
+debug.log
+audit.log
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# IDE and Editor files
+.vscode/settings.json
+.vscode/launch.json
+.vscode/.ropeproject
+.idea/
+*.sublime-project
+*.sublime-workspace
+.atom/
+.brackets.json
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Archive and compressed files
+*.tar.gz
+*.zip
+*.rar
+*.7z
+*.bz2
+*.xz
+*.gz
+
+# Database dumps and exports
+*.sql
+*.dump
+*.backup
+dump_*.csv
+export_*.json
+
+# Docker development files
+docker-compose.override.yml
+.dockerignore.local
+Dockerfile.dev
+
+# Performance profiling
+*.prof
+*.profile
+perf.data*
+
+# Security scan results
+security_scan_results.txt
+vulnerability_report.json
+bandit_results.json
+
+# Local development scripts
+dev_scripts/
+local_scripts/
+run_local.sh
+test_local.py
+
+# Generated documentation
+docs/generated/
+api_docs/
+coverage_reports/
+
+# Certificate and key files
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+certificates/
+keys/
+
+# Cache directories
+.cache/
+cache/
+.downloaded_packages/
+
+# Runtime and process files
+*.pid
+*.lock
+celerybeat.pid
+
+# Package management
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Monitoring and metrics
+metrics/
+monitoring/
+grafana_data/
+prometheus_data/
+
+# Backup and recovery
+recovery/
+snapshots/
+checkpoints/
+
+# Development databases
+dev.db
+test.db
+local.db
+*.sqlite
+*.sqlite3
+
+# Local environment overrides
+.env.override
+local.yaml
+override.yaml
+
+# Generated configuration
+config/generated/
+auto_config.yaml
+
+# Third-party integration files
+influxdb_config/
+timescaledb_config/
+postgres_config/
+
+# Performance test results
+benchmark_results/
+load_test_results/
+performance_logs/
+
+# Machine learning model files (if any)
+models/
+*.model
+*.pkl
+*.joblib
+
+# Build artifacts
+build_artifacts/
+dist_artifacts/
+
+# Local testing data
+test_data/local/
+sample_data/private/
+
+# Documentation builds
+_build/
+_static/
+_templates/
+
+# Local development overrides
+dev_overrides/
+local_overrides/
+
+# ===== Keep these files =====
+# Keep example configurations
+!config/example.yaml
+!config/template.yaml
+!config/default.yaml
+
+# Keep test data (non-sensitive)
+!data/sample/
+!tests/data/
+
+# Keep documentation source
+!docs/*.md
+!docs/images/
+!docs/diagrams/
+
+# Keep Docker files
+!Dockerfile
+!docker-compose.yml
+!.dockerignore
+
+# Keep CI/CD configuration
+!.github/
+!.gitlab-ci.yml
+!.travis.yml
+
+# Keep requirements files
+!requirements.txt
+!requirements-dev.txt
+!pyproject.toml
+
+# Keep README and license
+!README.md
+!LICENSE
+!CHANGELOG.md
+!CONTRIBUTING.md

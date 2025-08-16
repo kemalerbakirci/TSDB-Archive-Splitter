@@ -1,0 +1,239 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tsdb-archive-splitter"
+version = "1.0.0"
+description = "A comprehensive time-series database archiving tool that transfers old data from InfluxDB to TimescaleDB or files with validation and retention management."
+readme = "docs/README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "TSDB Archive Team", email = "admin@example.com"}
+]
+maintainers = [
+    {name = "TSDB Archive Team", email = "admin@example.com"}
+]
+keywords = [
+    "timeseries",
+    "database",
+    "archiving",
+    "influxdb",
+    "timescaledb",
+    "data-migration",
+    "iot",
+    "monitoring"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Database",
+    "Topic :: System :: Archiving",
+    "Topic :: Software Development :: Libraries :: Python Modules"
+]
+requires-python = ">=3.8"
+dependencies = [
+    "pandas>=1.5.0",
+    "influxdb>=5.3.1",
+    "influxdb-client>=1.36.0",
+    "psycopg2-binary>=2.9.5",
+    "sqlalchemy>=1.4.46",
+    "pyarrow>=10.0.0",
+    "click>=8.1.0",
+    "pyyaml>=6.0",
+    "colorama>=0.4.6",
+    "tqdm>=4.64.0",
+    "python-dateutil>=2.8.2",
+    "requests>=2.28.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.2.0",
+    "pytest-cov>=4.0.0",
+    "pytest-mock>=3.10.0",
+    "black>=23.1.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+    "pre-commit>=3.0.0",
+    "sphinx>=6.0.0",
+    "sphinx-rtd-theme>=1.2.0"
+]
+test = [
+    "pytest>=7.2.0",
+    "pytest-cov>=4.0.0",
+    "pytest-mock>=3.10.0",
+    "pytest-xdist>=3.2.0",
+    "pytest-timeout>=2.1.0"
+]
+docs = [
+    "sphinx>=6.0.0",
+    "sphinx-rtd-theme>=1.2.0",
+    "myst-parser>=0.18.0",
+    "sphinx-autodoc-typehints>=1.20.0"
+]
+monitoring = [
+    "prometheus-client>=0.16.0",
+    "grafana-api>=1.0.3"
+]
+
+[project.urls]
+"Homepage" = "https://github.com/yourusername/tsdb-archive-splitter"
+"Bug Reports" = "https://github.com/yourusername/tsdb-archive-splitter/issues"
+"Source" = "https://github.com/yourusername/tsdb-archive-splitter"
+"Documentation" = "https://tsdb-archive-splitter.readthedocs.io/"
+
+[project.scripts]
+tsdb-archive = "src.cli:main"
+tsdb-archive-splitter = "src.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+"src" = ["*.yaml", "*.yml", "*.json"]
+
+# Testing configuration
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--verbose",
+    "--tb=short",
+    "--cov=src",
+    "--cov-report=term-missing",
+    "--cov-report=html:htmlcov",
+    "--cov-report=xml:coverage.xml",
+    "--cov-fail-under=80"
+]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+    "database: marks tests that require database connections",
+    "influxdb: marks tests that require InfluxDB",
+    "timescaledb: marks tests that require TimescaleDB"
+]
+filterwarnings = [
+    "ignore::UserWarning",
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning"
+]
+
+# Code formatting with Black
+[tool.black]
+line-length = 88
+target-version = ["py38", "py39", "py310", "py311"]
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+# Import sorting with isort
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+ensure_newline_before_comments = true
+line_length = 88
+src_paths = ["src", "tests"]
+
+# Type checking with mypy
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = [
+    "influxdb.*",
+    "influxdb_client.*",
+    "psycopg2.*",
+    "pandas.*",
+    "pyarrow.*"
+]
+ignore_missing_imports = true
+
+# Coverage configuration
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "setup.py",
+    "conftest.py"
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod"
+]
+
+# Linting configuration
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ["E203", "W503", "E501"]
+exclude = [
+    ".git",
+    "__pycache__",
+    "docs/source/conf.py",
+    "old",
+    "build",
+    "dist",
+    ".eggs",
+    "*.egg"
+]
+
+# Documentation configuration
+[tool.sphinx]
+source-dir = "docs"
+build-dir = "docs/_build"
